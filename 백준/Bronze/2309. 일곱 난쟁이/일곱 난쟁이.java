@@ -18,10 +18,6 @@ public class Main
         }
 
         find(0, 0);
-
-        for (int i = 0; i < selectedDwarfs.length; i++) {
-            System.out.println(selectedDwarfs[i]);
-        }
     }
 
     private static void find(int k, int l) {
@@ -37,6 +33,10 @@ public class Main
             if (sum == 100) {
                 Arrays.sort(selectedDwarfs);
                 isFind = true;
+
+                for (int i = 0; i < selectedDwarfs.length; i++) {
+                    System.out.println(selectedDwarfs[i]);
+                }
             }
 
             return;
@@ -45,7 +45,6 @@ public class Main
         for (int i = l; i < 9; i++) {
             selectedDwarfs[k] = dwarfs[i];
             find(k + 1, i + 1);
-            if(isFind) return;
             selectedDwarfs[k] = 0;
         }
     }
